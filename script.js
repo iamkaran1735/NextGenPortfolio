@@ -100,8 +100,12 @@ using this resume for job applications. Update the content to reflect your actua
   link.remove();
   URL.revokeObjectURL(url);
 }
-document.getElementById("downloadResumeTop")?.addEventListener("click", downloadResume);
+const downloadResumeBtn = document.getElementById("downloadResumeBtn");
 
+downloadResumeBtn?.addEventListener("click", (event) => {
+  event.preventDefault();
+  downloadResume();
+});
 // If real social URLs are provided, turn the hero placeholders into working links.
 const socialLinkMap = [
   { selector: ".social-row .social-link:nth-child(1)", key: "linkedin", label: "LinkedIn" },

@@ -442,8 +442,7 @@ a{color:inherit;
   opacity:0;
   transform:translateY(18px);
   transition:opacity .65s ease,transform .65s ease}
-.reveal
-.visible{
+.reveal.visible{
   opacity:1;
   transform:translateY(0)}
 @media(max-width:1000px){

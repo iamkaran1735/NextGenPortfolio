@@ -100,20 +100,7 @@ using this resume for job applications. Update the content to reflect your actua
   link.remove();
   URL.revokeObjectURL(url);
 }
-const downloadResumeBtn =
-  document.getElementById("downloadResumeBtn");
-
-downloadResumeBtn?.addEventListener("click", (event) => {
-  event.preventDefault();
-
-  const link = document.createElement("a");
-  link.href = "./Karan-Kumar-Soni-Resume.pdf";
-  link.download = "Karan-Kumar-Soni-Resume.pdf";
-
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-});
+ 
 // If real social URLs are provided, turn the hero placeholders into working links.
 const socialLinkMap = [
   { selector: ".social-row .social-link:nth-child(1)", key: "linkedin", label: "LinkedIn" },

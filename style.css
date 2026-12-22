@@ -1540,81 +1540,81 @@ header.site-header {
 }
 
 /* =====================================
-   FINAL FOOTER LAYOUT
+   FINAL FOOTER LAYOUT — RESPONSIVE FIX
    ===================================== */
 
-/* Full page layout */
+/* Keep short pages at least as tall as the visible screen.
+   Home page keeps its existing full-screen layout. */
 html {
     min-height: 100%;
     margin: 0;
 }
 
-body {
+body:not(.home-page) {
     min-height: 100vh;
+    min-height: 100svh;
     margin: 0;
     padding: 0;
-
     display: flex;
     flex-direction: column;
 }
 
-/* Header normal layout mein rahe */
-.site-header {
-    flex-shrink: 0;
+/* The header is fixed by the existing navbar styles,
+   so it must not take space from the page content. */
+body:not(.home-page) > .site-header {
+    flex: 0 0 auto;
 }
 
-/* Main content available space lega */
-main {
+/* Main area fills any available empty space on short pages.
+   On long pages, it grows naturally with its content. */
+body:not(.home-page) > main {
     flex: 1 0 auto;
     width: 100%;
+    min-width: 0;
     display: block;
 }
 
-/* Inactive sections hidden */
-main > .page-section {
+/* Keep the single-section navigation behavior. */
+body:not(.home-page) > main > .page-section {
     display: none;
     height: auto;
     min-height: 0;
     margin-bottom: 0;
 }
 
-/* Only selected section visible */
-main > .page-section.active-page {
+body:not(.home-page) > main > .page-section.active-page {
     display: block;
 }
 
-/* Home section ka existing grid layout preserve */
-main > #home.active-page {
+/* Preserve the Home section grid if its page class is active. */
+body:not(.home-page) > main > #home.active-page {
     display: grid;
 }
 
-/* Footer content ke baad rahega.
-   Content chhota ho to screen ke bottom par rahega. */
-footer.footer {
+/* Footer stays in normal document flow and sits at the bottom
+   when the active section does not fill the screen. */
+body:not(.home-page) > footer.footer {
     position: relative;
     inset: auto;
     width: 100%;
-    margin-top: auto;
-    margin-bottom: 0;
-    flex-shrink: 0;
+    margin: auto 0 0;
+    flex: 0 0 auto;
     z-index: 1;
 }
 
-/* Mobile layout */
+/* Do not reset main/footer flex behavior on mobile.
+   This same layout works for both short and long mobile pages. */
 @media (max-width: 768px) {
-    body {
+    body:not(.home-page) {
         min-height: 100vh;
+        min-height: 100svh;
     }
 
-main {
-    flex: 0 0 auto;
-    width: 100%;
-    display: block;
-}
+    body:not(.home-page) > main {
+        flex: 1 0 auto;
+    }
 
-    footer.footer {
-        margin-top: 0;
+    body:not(.home-page) > footer.footer {
+        margin-top: auto;
     }
 }
-
-
